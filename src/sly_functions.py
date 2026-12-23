@@ -1,12 +1,12 @@
 import functools
 import os
-import shutil
 from typing import Callable
 
 import supervisely as sly
 from supervisely.io.fs import get_file_name_with_ext, silent_remove
 
 import sly_globals as g
+from safe_archive import extract_archive
 
 
 def update_progress(count, api: sly.Api, task_id: int, progress: sly.Progress) -> None:
@@ -76,7 +76,7 @@ def download_data_from_team_files(api: sly.Api, task_id: int, save_path: str) ->
             local_save_path=save_archive_path,
             progress_cb=progress_cb,
         )
-        shutil.unpack_archive(save_archive_path, save_path)
+        extract_archive(save_archive_path, save_path)
         silent_remove(save_archive_path)
         if len(os.listdir(save_path)) > 1:
             g.my_app.logger.error("There must be only 1 project directory in the archive")
