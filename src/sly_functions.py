@@ -6,7 +6,10 @@ import supervisely as sly
 from supervisely.io.fs import get_file_name_with_ext, silent_remove
 
 import sly_globals as g
-from safe_archive import extract_archive
+from safe_archive import extract_archive, guard_team_files_archives
+
+
+guard_team_files_archives()
 
 
 def update_progress(count, api: sly.Api, task_id: int, progress: sly.Progress) -> None:
